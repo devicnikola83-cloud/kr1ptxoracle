@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>KR1PTX | ORACLE PRO</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Teko:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              mainBg: "#050505",
+              panel: "#111111",
+              primary: "#FF5500",
+              primaryGlow: "rgba(255, 85, 0, 0.5)",
+              success: "#00E676",
+              danger: "#FF1744",
+              muted: "#666666",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Teko", "sans-serif"],
+            },
+            boxShadow: {
+              neon: "0 0 20px rgba(255, 85, 0, 0.3)",
+            },
+            animation: {
+              pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* --- CORE RESET --- */
+      body {
+        background-color: #050505;
+        color: #e5e5e5;
+        font-family: "Inter", sans-serif;
+        height: 100dvh;
+        width: 100vw;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* --- TECH GRID --- */
+      .tech-grid {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        mask-image: radial-gradient(
+          circle at center,
+          black 0%,
+          transparent 80%
+        );
+      }
+
+      .font-tech {
+        font-family: "Teko", sans-serif;
+        text-transform: uppercase;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* --- GALAXY BG --- */
+      @keyframes space-drift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .galaxy-bg {
+        background: linear-gradient(
+          125deg,
+          #000000 0%,
+          #1a0b2e 40%,
+          #0f172a 70%,
+          #000000 100%
+        );
+        background-size: 400% 400%;
+        animation: space-drift 15s ease infinite;
+      }
+
+      .stars-overlay {
+        background-image: radial-gradient(white 1px, transparent 1px);
+        background-size: 50px 50px;
+        opacity: 0.3;
+      }
+      .hologram-border {
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      /* --- NEW TOP NAV (TAB STYLE) --- */
+      .top-nav-container {
+        display: flex;
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 12px;
+        padding: 4px;
+        margin-top: 10px;
+      }
+      .nav-tab {
+        flex: 1;
+        text-align: center;
+        padding: 8px 0;
+        font-family: "Teko", sans-serif;
+        font-size: 18px;
+        color: #666;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        letter-spacing: 1px;
+      }
+      .nav-tab.active {
+        background: var(--primary);
+        color: white;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- INPUT --- */
+      .alpha-input {
+        background: #0a0a0a;
+        border: 1px solid #222;
+        color: white;
+        text-align: center;
+        font-weight: 600;
+        border-radius: 12px;
+        outline: none;
+      }
+      .alpha-input:focus {
+        border-color: var(--primary);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="tech-grid"></div>
+
+    <div
+      id="bootScreen"
+      class="fixed inset-0 bg-black z-[9999] flex flex-col items-center justify-center"
+    >
+      <div
+        class="w-24 h-24 rounded-full overflow-hidden mb-6 border-2 border-primary shadow-neon animate-pulse"
+      >
+        <img
+          src="https://i.ibb.co/BKf6nnQV/Icon.jpg"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="font-tech text-6xl font-bold text-white tracking-tighter">
+        KR1PTX
+      </div>
+      <div class="text-primary font-mono text-xs tracking-[0.5em] mt-4">
+        SYSTEM INITIALIZING
+      </div>
+    </div>
+
+    <div
+      id="authOverlay"
+      class="fixed inset-0 bg-mainBg/98 backdrop-blur-xl z-[8000] flex items-center justify-center p-6"
+    >
+      <div class="w-full max-w-sm text-center">
+        <div
+          class="w-28 h-28 rounded-3xl border border-white/10 mx-auto mb-8 shadow-neon overflow-hidden"
+        >
+          <img
+            src="https://i.ibb.co/BKf6nnQV/Icon.jpg"
+            alt="KR1PTX LOGO"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <h1 class="text-6xl font-tech font-bold text-white mb-2">ACCESS</h1>
+
+        <input
+          id="uID"
+          type="text"
+          placeholder="OPERATOR ID"
+          class="alpha-input w-full p-4 mb-3 uppercase text-lg"
+        />
+        <input
+          id="uKey"
+          type="password"
+          placeholder="PASSWORD"
+          class="alpha-input w-full p-4 mb-8 text-lg"
+        />
+        <button
+          onclick="Auth.login()"
+          class="w-full bg-white text-black font-tech text-2xl font-bold py-4 rounded-xl hover:bg-primary hover:text-white transition shadow-lg"
+        >
+          INITIATE UPLINK
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="inspectModal"
+      class="hidden fixed inset-0 z-[9000] bg-black/90 backdrop-blur-md flex items-center justify-center p-6"
+    >
+      <div
+        class="bg-panel w-full max-w-xs border border-white/10 rounded-3xl p-6 text-center relative overflow-hidden shadow-2xl"
+      >
+        <div class="mb-6 relative z-10">
+          <i
+            class="fas fa-satellite-dish text-4xl text-primary animate-pulse"
+          ></i>
+          <div class="text-[10px] text-primary tracking-[0.3em] font-bold mt-2">
+            INTERCEPTING SIGNAL...
+          </div>
+        </div>
+        <div
+          id="inspectContent"
+          class="relative z-10 min-h-[150px] flex flex-col justify-center items-center"
+        ></div>
+        <button
+          onclick="Leaderboard.closeInspect()"
+          class="relative z-20 mt-8 w-full py-4 bg-white/10 border border-white/20 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition cursor-pointer"
+        >
+          CLOSE
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="app"
+      class="hidden opacity-0 transition-opacity duration-700 h-full flex flex-col"
+    >
+      <header
+        class="fixed top-0 left-0 w-full px-5 pt-4 pb-2 z-50 bg-[#050505]/95 backdrop-blur-md border-b border-white/5"
+      >
+        <div class="flex justify-between items-center mb-2">
+          <div class="flex items-center gap-3">
+            <img
+              src="https://i.ibb.co/BKf6nnQV/Icon.jpg"
+              class="w-8 h-8 rounded-lg border border-white/20"
+            />
+            <div>
+              <div
+                class="font-tech text-2xl font-bold leading-none text-white tracking-wide"
+              >
+                KR1PTX<span class="text-primary">.IO</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <div
+                  class="w-1 h-1 rounded-full bg-primary animate-pulse"
+                ></div>
+                <span
+                  class="text-[8px] font-bold text-muted tracking-widest uppercase"
+                  >ONLINE</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="headerProfilePic"
+            class="w-9 h-9 rounded-full border border-white/20 bg-panel bg-cover bg-center flex items-center justify-center"
+          >
+            <i class="fas fa-user text-white/30 text-xs"></i>
+          </div>
+        </div>
+
+        <nav class="top-nav-container">
+          <div
+            id="nav-oracle"
+            class="nav-tab active"
+            onclick="Nav.switch('oracle')"
+          >
+            ORACLE
+          </div>
+          <div
+            id="nav-leaderboard"
+            class="nav-tab"
+            onclick="Nav.switch('leaderboard')"
+          >
+            RANKING
+          </div>
+          <div id="nav-profile" class="nav-tab" onclick="Nav.switch('profile')">
+            ID CARD
+          </div>
+        </nav>
+      </header>
+
+      <main class="flex-1 overflow-y-auto no-scrollbar pt-[130px] pb-64 px-5">
+        <div id="view-oracle" class="max-w-md mx-auto space-y-6">
+          <div
+            class="bg-panel border border-white/5 rounded-3xl p-6 text-center relative overflow-hidden"
+          >
+            <select
+              id="assetSelect"
+              onchange="Oracle.changeAsset()"
+              class="bg-transparent text-muted text-sm font-bold uppercase outline-none mb-2 text-center cursor-pointer hover:text-white transition tracking-[0.2em]"
+            >
+              <option value="bitcoin">BITCOIN</option>
+              <option value="solana">SOLANA</option>
+              <option value="ethereum">ETHEREUM</option>
+            </select>
+            <div
+              id="priceDisplay"
+              class="font-tech text-7xl font-bold text-white tracking-tight leading-none"
+            >
+              $00,000
+            </div>
+            <div
+              id="priceChange"
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/5 font-mono text-sm font-bold mt-2"
+            >
+              0.00%
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div
+              class="bg-panel border border-white/5 rounded-2xl p-4 text-center"
+            >
+              <div class="text-muted text-[10px] font-bold uppercase mb-1">
+                Sentiment
+              </div>
+              <div id="sentimentText" class="font-tech text-3xl text-white">
+                NEUTRAL
+              </div>
+            </div>
+            <div
+              class="bg-panel border border-white/5 rounded-2xl p-4 text-center"
+            >
+              <div class="text-muted text-[10px] font-bold uppercase mb-2">
+                Ratio
+              </div>
+              <div
+                class="flex gap-1 h-3 w-full rounded-full overflow-hidden bg-black border border-white/10"
+              >
+                <div id="barLong" class="bg-success h-full w-1/2"></div>
+                <div id="barShort" class="bg-danger h-full w-1/2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="votingBox" class="mt-8">
+            <div class="grid grid-cols-2 gap-4 mb-5">
+              <div
+                onclick="Oracle.selectDir('long')"
+                id="btnLong"
+                class="h-36 rounded-2xl cursor-pointer bg-[#0A1810] flex flex-col items-center justify-center gap-3 transition hover:border-success/50 active:scale-95 border border-transparent"
+              >
+                <i
+                  class="fas fa-arrow-up text-xl text-success bg-black p-3 rounded-full border border-success/20"
+                ></i>
+                <span class="font-tech text-3xl text-white">LONG</span>
+              </div>
+              <div
+                onclick="Oracle.selectDir('short')"
+                id="btnShort"
+                class="h-36 rounded-2xl cursor-pointer bg-[#180A0A] flex flex-col items-center justify-center gap-3 transition hover:border-danger/50 active:scale-95 border border-transparent"
+              >
+                <i
+                  class="fas fa-arrow-down text-xl text-danger bg-black p-3 rounded-full border border-danger/20"
+                ></i>
+                <span class="font-tech text-3xl text-white">SHORT</span>
+              </div>
+            </div>
+
+            <div class="relative mb-5">
+              <div
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold"
+              >
+                $
+              </div>
+              <input
+                id="inputTP"
+                type="number"
+                class="w-full bg-panel border border-white/10 text-white font-mono text-xl py-4 pl-8 rounded-xl outline-none focus:border-primary placeholder-gray-700"
+                placeholder="Target Price"
+              />
+            </div>
+
+            <button
+              onclick="Oracle.submit()"
+              class="w-full bg-white text-black font-tech text-3xl py-4 rounded-xl hover:bg-primary hover:text-white transition shadow-lg active:scale-95"
+            >
+              EXECUTE SIGNAL
+            </button>
+          </div>
+
+          <div
+            id="activePredictionBox"
+            class="hidden rounded-3xl border border-primary bg-primary/10 text-center py-12 relative overflow-hidden"
+          >
+            <div class="relative z-10">
+              <div
+                class="animate-pulse text-primary text-xs font-bold tracking-[0.4em] mb-4 uppercase border-b border-primary/30 inline-block pb-1"
+              >
+                DAILY SIGNAL LOCKED
+              </div>
+              <div
+                class="text-6xl font-tech font-bold text-white mb-2"
+                id="activeDirDisplay"
+              >
+                LONG
+              </div>
+              <div class="font-mono text-gray-400 text-sm mb-4">
+                ASSET:
+                <span
+                  id="activeAssetDisplay"
+                  class="text-white font-bold ml-1 uppercase"
+                  >BTC</span
+                >
+              </div>
+              <div
+                class="inline-block bg-black/50 border border-white/10 rounded-lg px-4 py-2"
+              >
+                <div class="text-[10px] text-gray-500 font-bold uppercase">
+                  Next Access
+                </div>
+                <div class="text-xl font-mono text-white">00:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="view-leaderboard" class="hidden max-w-md mx-auto">
+          <div class="text-center mb-8">
+            <h2 class="text-5xl font-tech font-bold text-white mb-1">
+              ELITE RANKING
+            </h2>
+            <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+            <p class="mt-2 text-xs text-muted uppercase tracking-widest">
+              TAP USER TO INSPECT SIGNAL
+            </p>
+          </div>
+          <div
+            class="bg-panel border border-white/5 rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <div
+              class="flex text-[10px] font-bold text-muted p-5 border-b border-white/5 uppercase tracking-wider bg-black/50"
+            >
+              <div class="w-10 text-center">#</div>
+              <div class="w-10"></div>
+              <div class="flex-1 pl-2">Operator</div>
+              <div class="w-16 text-right">XP</div>
+            </div>
+            <div
+              id="leaderboardList"
+              class="max-h-[60vh] overflow-y-auto no-scrollbar"
+            ></div>
+          </div>
+        </div>
+
+        <div id="view-profile" class="hidden max-w-md mx-auto">
+          <div class="text-center mb-8">
+            <h2 class="text-5xl font-tech font-bold text-white">OPERATOR ID</h2>
+          </div>
+
+          <div
+            class="relative w-full md:aspect-[1.58/1] min-h-[500px] md:min-h-0 rounded-[24px] overflow-hidden shadow-2xl mb-8 group transform transition hover:scale-[1.02] duration-500 bg-black"
+          >
+            <div class="galaxy-bg absolute inset-0"></div>
+            <div class="stars-overlay absolute inset-0"></div>
+            <div class="hologram-border z-20"></div>
+
+            <div class="relative z-10 h-full p-6 flex flex-col justify-between">
+              <div class="flex justify-between items-start">
+                <div class="flex gap-3 items-center">
+                  <div
+                    class="w-10 h-10 rounded-lg bg-black/50 border border-white/20 flex items-center justify-center backdrop-blur-sm"
+                  >
+                    <img
+                      src="https://i.ibb.co/BKf6nnQV/Icon.jpg"
+                      class="w-full h-full object-cover rounded-lg opacity-80"
+                    />
+                  </div>
+                  <div class="font-tech text-xl text-white/50">OFFICIAL</div>
+                </div>
+                <div class="text-right">
+                  <div
+                    class="text-[9px] text-primary font-bold tracking-[0.3em] uppercase mb-0.5"
+                  >
+                    Clearance Level
+                  </div>
+                  <div
+                    id="cardRank"
+                    class="text-4xl font-tech font-bold text-white leading-none"
+                  >
+                    ROOKIE
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="flex-1 flex flex-col items-center justify-center my-6 gap-4 text-center"
+              >
+                <div
+                  class="relative cursor-pointer w-32 h-32 md:w-24 md:h-24"
+                  onclick="document.getElementById('fileUpload').click()"
+                >
+                  <div
+                    class="absolute -inset-2 bg-primary rounded-full blur opacity-30 group-hover:opacity-60 transition animate-pulse"
+                  ></div>
+                  <div
+                    id="cardAvatar"
+                    class="w-full h-full rounded-full bg-black border-2 border-white/50 bg-cover bg-center relative z-10 shadow-xl"
+                    style="
+                      background-image: url('https://i.ibb.co/BKf6nnQV/Icon.jpg');
+                    "
+                  ></div>
+                  <div
+                    class="absolute bottom-0 right-0 bg-primary text-black text-[10px] font-bold px-2 py-0.5 rounded-full z-20"
+                  >
+                    EDIT
+                  </div>
+                </div>
+
+                <div>
+                  <div
+                    class="text-[10px] text-gray-400 font-mono mb-1 tracking-widest"
+                  >
+                    CODENAME
+                  </div>
+                  <div
+                    id="cardName"
+                    class="text-5xl md:text-4xl font-tech font-bold text-white tracking-wide uppercase break-all leading-none"
+                  >
+                    UNKNOWN
+                  </div>
+                </div>
+
+                <input
+                  type="file"
+                  id="fileUpload"
+                  hidden
+                  accept="image/*"
+                  onchange="Profile.handleFile()"
+                />
+              </div>
+
+              <div
+                class="flex justify-between items-end bg-black/30 -mx-6 -mb-6 p-6 backdrop-blur-sm border-t border-white/10"
+              >
+                <div>
+                  <div
+                    class="text-[9px] text-gray-400 font-mono mb-1 tracking-widest"
+                  >
+                    TOTAL EXPERIENCE
+                  </div>
+                  <div
+                    id="cardXP"
+                    class="text-2xl font-mono font-bold text-white"
+                  >
+                    0 XP
+                  </div>
+                </div>
+                <div class="bg-white p-2 rounded-xl shadow-lg">
+                  <div id="idQrCode"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="text-center p-4 border border-white/5 rounded-xl bg-white/5 mb-4"
+          >
+            <div
+              class="text-primary font-bold text-[10px] tracking-[0.3em] uppercase animate-pulse mb-1"
+            >
+              // MANUAL OVERRIDE
+            </div>
+            <div class="text-gray-400 text-xs font-mono">
+              SCREENSHOT CARD TO SAVE
+            </div>
+          </div>
+
+          <button
+            onclick="Auth.logout()"
+            class="w-full text-danger/80 font-bold text-[10px] tracking-[0.3em] py-6 uppercase hover:text-danger transition border border-transparent hover:border-danger/30 rounded-xl"
+          >
+            // Terminate Session
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        updateDoc,
+        collection,
+        setDoc,
+        query,
+        where,
+        onSnapshot,
+        orderBy,
+        limit,
+        increment,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBqy85IsGNenaRLBBrbc6ROgHBKfO9yynY",
+        authDomain: "solpaymentsystem.firebaseapp.com",
+        projectId: "solpaymentsystem",
+        storageBucket: "solpaymentsystem.firebasestorage.app",
+        messagingSenderId: "43751937486",
+        appId: "1:43751937486:web:8e6f9b089ec55fa0ff879f",
+      };
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      let currentUser = null,
+        selectedDir = null,
+        currentPrice = 0,
+        selectedAsset = "bitcoin";
+
+      const getRank = (xp) => {
+        if (xp > 5000) return "ORACLE";
+        if (xp > 2000) return "ELITE";
+        if (xp > 1000) return "VETERAN";
+        if (xp > 300) return "SCOUT";
+        return "ROOKIE";
+      };
+
+      window.onload = () => {
+        setTimeout(() => {
+          const boot = document.getElementById("bootScreen");
+          boot.style.opacity = "0";
+          setTimeout(() => (boot.style.display = "none"), 500);
+        }, 1500);
+      };
+
+      window.Nav = {
+        switch: (viewId) => {
+          ["view-oracle", "view-leaderboard", "view-profile"].forEach((id) =>
+            document.getElementById(id).classList.add("hidden")
+          );
+          document.getElementById("view-" + viewId).classList.remove("hidden");
+          document
+            .querySelectorAll(".nav-tab")
+            .forEach((el) => el.classList.remove("active"));
+          document.getElementById("nav-" + viewId).classList.add("active");
+
+          // Force scroll to top
+          document.querySelector("main").scrollTop = 0;
+
+          if (viewId === "leaderboard") Leaderboard.load();
+          if (viewId === "profile") Profile.render();
+        },
+      };
+
+      window.Auth = {
+        async login() {
+          const u = document.getElementById("uID").value.trim();
+          const p = document.getElementById("uKey").value.trim();
+          if (!u || !p) return;
+          try {
+            const snap = await getDoc(doc(db, "users", u));
+            if (snap.exists() && snap.data().pass === p) {
+              currentUser = u;
+              localStorage.setItem("KR1PTX_USER", u);
+              Auth.initApp();
+            } else {
+              alert("ACCESS DENIED");
+            }
+          } catch (e) {
+            console.error(e);
+          }
+        },
+        logout() {
+          localStorage.removeItem("KR1PTX_USER");
+          location.reload();
+        },
+        initApp() {
+          document.getElementById("authOverlay").style.display = "none";
+          const appEl = document.getElementById("app");
+          appEl.classList.remove("hidden");
+          setTimeout(() => appEl.classList.remove("opacity-0"), 100);
+          Nav.switch("oracle");
+          Oracle.startPriceFeed();
+          Oracle.checkActiveAndMidnightReset();
+          Oracle.listenToHive();
+          Profile.render();
+        },
+        autoLogin() {
+          const u = localStorage.getItem("KR1PTX_USER");
+          if (u) {
+            currentUser = u;
+            Auth.initApp();
+          }
+        },
+      };
+
+      window.Oracle = {
+        changeAsset() {
+          selectedAsset = document.getElementById("assetSelect").value;
+          Oracle.startPriceFeed();
+          Oracle.listenToHive();
+        },
+        async startPriceFeed() {
+          const fetchPrice = async () => {
+            try {
+              const res = await fetch(
+                `https://api.coingecko.com/api/v3/simple/price?ids=${selectedAsset}&vs_currencies=usd&include_24hr_change=true`
+              );
+              const data = await res.json();
+              if (data[selectedAsset]) {
+                const p = data[selectedAsset].usd;
+                const c = data[selectedAsset].usd_24h_change;
+                currentPrice = p;
+                document.getElementById("priceDisplay").innerText =
+                  "$" + p.toLocaleString("en-US");
+                const elChange = document.getElementById("priceChange");
+                elChange.innerText = (c >= 0 ? "+" : "") + c.toFixed(2) + "%";
+                elChange.style.color = c >= 0 ? "#00E676" : "#FF1744";
+                elChange.style.borderColor =
+                  c >= 0 ? "rgba(0,230,118,0.2)" : "rgba(255,23,68,0.2)";
+              }
+            } catch (e) {}
+          };
+          fetchPrice();
+          if (window.priceInterval) clearInterval(window.priceInterval);
+          window.priceInterval = setInterval(fetchPrice, 30000);
+        },
+        selectDir(dir) {
+          selectedDir = dir;
+          document.getElementById("btnLong").className =
+            "h-36 rounded-2xl cursor-pointer border border-transparent bg-[#0A1810] flex flex-col items-center justify-center gap-3 transition hover:border-success/50 active:scale-95";
+          document.getElementById("btnShort").className =
+            "h-36 rounded-2xl cursor-pointer border border-transparent bg-[#180A0A] flex flex-col items-center justify-center gap-3 transition hover:border-danger/50 active:scale-95";
+
+          if (dir === "long")
+            document.getElementById("btnLong").className =
+              "h-36 rounded-2xl cursor-pointer bg-success/10 border border-success shadow-[0_0_20px_rgba(0,230,118,0.3)] flex flex-col items-center justify-center gap-3 transition active:scale-95";
+          if (dir === "short")
+            document.getElementById("btnShort").className =
+              "h-36 rounded-2xl cursor-pointer bg-danger/10 border border-danger shadow-[0_0_20px_rgba(255,23,68,0.3)] flex flex-col items-center justify-center gap-3 transition active:scale-95";
+        },
+        async submit() {
+          if (!selectedDir || !document.getElementById("inputTP").value)
+            return alert("MISSING INPUT");
+          const snap = await getDoc(doc(db, "predictions", currentUser));
+          if (snap.exists() && snap.data().active)
+            return alert("ALREADY VOTED TODAY. RESET AT 00:00.");
+
+          await setDoc(doc(db, "predictions", currentUser), {
+            userId: currentUser,
+            asset: selectedAsset,
+            direction: selectedDir,
+            tp: parseFloat(document.getElementById("inputTP").value),
+            entryPrice: currentPrice,
+            timestamp: Date.now(),
+            voteDateStr: new Date().toDateString(),
+            active: true,
+          });
+
+          await updateDoc(doc(db, "users", currentUser), { xp: increment(10) });
+          Oracle.checkActiveAndMidnightReset();
+        },
+        async checkActiveAndMidnightReset() {
+          const snap = await getDoc(doc(db, "predictions", currentUser));
+
+          if (snap.exists() && snap.data().active) {
+            const d = snap.data();
+            if (d.voteDateStr !== new Date().toDateString()) {
+              let settlementPrice = currentPrice;
+              try {
+                const res = await fetch(
+                  `https://api.coingecko.com/api/v3/simple/price?ids=${d.asset}&vs_currencies=usd`
+                );
+                const data = await res.json();
+                if (data[d.asset]) settlementPrice = data[d.asset].usd;
+              } catch (e) {
+                console.log("Using last known price for calculation");
+              }
+
+              let points = 10;
+              let message = "TREND MISSED. PARTICIPATION: +10 XP";
+
+              const isLongWin =
+                d.direction === "long" && settlementPrice > d.entryPrice;
+              const isShortWin =
+                d.direction === "short" && settlementPrice < d.entryPrice;
+
+              if (isLongWin || isShortWin) {
+                points = 100;
+                message = "TREND CORRECT! +100 XP";
+                const diffPct =
+                  Math.abs((settlementPrice - d.tp) / settlementPrice) * 100;
+                if (diffPct <= 1.5) {
+                  points = 200;
+                  message = "SNIPER ACCURACY! PERFECT READ. +200 XP";
+                }
+              }
+
+              await updateDoc(doc(db, "predictions", currentUser), {
+                active: false,
+                archived: true,
+                finalPrice: settlementPrice,
+                pointsEarned: points,
+              });
+              await updateDoc(doc(db, "users", currentUser), {
+                xp: increment(points),
+              });
+
+              alert(`DAILY RESULT:\n${message}\nPrice: $${settlementPrice}`);
+              Oracle.resetView();
+            } else {
+              document.getElementById("votingBox").classList.add("hidden");
+              document
+                .getElementById("activePredictionBox")
+                .classList.remove("hidden");
+              document.getElementById("activeDirDisplay").innerText =
+                d.direction.toUpperCase();
+              document.getElementById("activeDirDisplay").style.color =
+                d.direction === "long" ? "#00E676" : "#FF1744";
+              document.getElementById("activeAssetDisplay").innerText =
+                d.asset.toUpperCase();
+            }
+          } else {
+            Oracle.resetView();
+          }
+        },
+        resetView() {
+          document.getElementById("votingBox").classList.remove("hidden");
+          document
+            .getElementById("activePredictionBox")
+            .classList.add("hidden");
+          document.getElementById("inputTP").value = "";
+          selectedDir = null;
+          Oracle.selectDir(null);
+        },
+        listenToHive() {
+          const q = query(
+            collection(db, "predictions"),
+            where("asset", "==", selectedAsset),
+            where("active", "==", true)
+          );
+          onSnapshot(q, (snap) => {
+            let longs = 0,
+              count = 0;
+            snap.forEach((d) => {
+              if (d.data().direction === "long") longs++;
+              count++;
+            });
+            if (count > 0) {
+              const pct = Math.round((longs / count) * 100);
+              document.getElementById("barLong").style.width = pct + "%";
+              document.getElementById("barShort").style.width = 100 - pct + "%";
+              document.getElementById("sentimentText").innerText =
+                pct > 55 ? "BULLISH" : pct < 45 ? "BEARISH" : "NEUTRAL";
+              document.getElementById("sentimentText").style.color =
+                pct > 55 ? "#00E676" : pct < 45 ? "#FF1744" : "#fff";
+            } else {
+              document.getElementById("barLong").style.width = "50%";
+              document.getElementById("barShort").style.width = "50%";
+              document.getElementById("sentimentText").innerText = "NEUTRAL";
+              document.getElementById("sentimentText").style.color = "#fff";
+            }
+          });
+        },
+      };
+
+      window.Leaderboard = {
+        async load() {
+          const list = document.getElementById("leaderboardList");
+          list.innerHTML =
+            '<div class="text-center p-8 text-xs text-primary animate-pulse tracking-widest">DECRYPTING DATABASE...</div>';
+          onSnapshot(
+            query(collection(db, "users"), orderBy("xp", "desc"), limit(20)),
+            (snap) => {
+              list.innerHTML = "";
+              let rank = 1;
+              snap.forEach((doc) => {
+                const u = doc.data();
+                const row = document.createElement("div");
+                const rankColor =
+                  rank === 1
+                    ? "text-yellow-400"
+                    : rank === 2
+                    ? "text-gray-300"
+                    : rank === 3
+                    ? "text-orange-500"
+                    : "text-gray-600";
+                const bgClass =
+                  rank === 1 ? "bg-yellow-400/5" : "hover:bg-white/5";
+
+                let avatarHtml =
+                  '<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center"><i class="fas fa-user text-white/30 text-xs"></i></div>';
+                if (u.profile && u.profile.avatar) {
+                  avatarHtml = `<div class="w-8 h-8 rounded-lg bg-cover bg-center border border-white/20" style="background-image: url('${u.profile.avatar}')"></div>`;
+                }
+
+                row.className = `flex items-center p-4 border-b border-white/5 transition cursor-pointer ${bgClass}`;
+                row.innerHTML = `
+            <div class="w-10 text-center font-tech text-xl font-bold ${rankColor}">#${rank}</div>
+            <div class="w-10 flex justify-center">${avatarHtml}</div>
+            <div class="flex-1 pl-2 font-bold text-sm text-gray-200 truncate font-mono">${
+              doc.id
+            }</div>
+            <div class="w-16 text-right font-mono text-xs text-primary font-bold tracking-wider">${
+              u.xp || 0
+            } XP</div>`;
+                row.onclick = () => Leaderboard.inspectUser(doc.id, doc.id);
+                list.appendChild(row);
+                rank++;
+              });
+            }
+          );
+        },
+        async inspectUser(uid, name) {
+          const modal = document.getElementById("inspectModal");
+          const content = document.getElementById("inspectContent");
+          modal.classList.remove("hidden");
+          content.innerHTML =
+            '<div class="animate-pulse text-xs text-primary">DECODING SIGNAL...</div>';
+          try {
+            const [predSnap, userSnap] = await Promise.all([
+              getDoc(doc(db, "predictions", uid)),
+              getDoc(doc(db, "users", uid)),
+            ]);
+
+            let avatarHtml =
+              '<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mb-3"><i class="fas fa-user text-white/30 text-xl"></i></div>';
+            if (userSnap.exists()) {
+              const u = userSnap.data();
+              if (u.profile && u.profile.avatar) {
+                avatarHtml = `<div class="w-20 h-20 rounded-full border-2 border-primary shadow-[0_0_15px_rgba(255,85,0,0.5)] bg-cover bg-center mb-4" style="background-image: url('${u.profile.avatar}')"></div>`;
+              }
+            }
+
+            if (predSnap.exists() && predSnap.data().active) {
+              const d = predSnap.data();
+              const color =
+                d.direction === "long" ? "text-success" : "text-danger";
+              content.innerHTML = `
+              ${avatarHtml}
+              <div class="text-xl font-tech text-white mb-2">${name}</div>
+              <div class="text-xs text-gray-500 mb-4">CURRENT POSITION</div>
+              <div class="text-4xl font-bold ${color} mb-1">${d.direction.toUpperCase()}</div>
+              <div class="text-sm font-mono text-gray-400">${d.asset.toUpperCase()}</div>
+              <div class="mt-4 p-2 bg-white/5 border border-white/10 rounded text-[10px] font-mono text-gray-400">TARGET: <span class="text-white bg-black px-1">[ ENCRYPTED ]</span></div>`;
+            } else {
+              content.innerHTML = `
+              ${avatarHtml}
+              <div class="text-xl font-tech text-white mb-2">${name}</div>
+              <div class="text-gray-500 text-sm mt-4">NO ACTIVE SIGNAL</div>`;
+            }
+          } catch (e) {
+            console.error(e);
+            content.innerHTML = "ERROR INTERCEPTING DATA";
+          }
+        },
+        closeInspect() {
+          document.getElementById("inspectModal").classList.add("hidden");
+        },
+      };
+
+      window.Profile = {
+        async render() {
+          const snap = await getDoc(doc(db, "users", currentUser));
+          if (snap.exists()) {
+            const u = snap.data();
+            const xp = u.xp || 0;
+            const rank = getRank(xp);
+
+            document.getElementById("cardName").innerText = currentUser;
+            document.getElementById("cardXP").innerText = xp + " XP";
+            document.getElementById("cardRank").innerText = rank;
+            document.getElementById("cardRank").style.color =
+              rank === "ORACLE"
+                ? "#FFD700"
+                : rank === "ELITE"
+                ? "#FF5500"
+                : "#fff";
+
+            if (u.profile && u.profile.avatar) {
+              const url = `url('${u.profile.avatar}')`;
+              document.getElementById("cardAvatar").style.backgroundImage = url;
+              const headerAv = document.getElementById("headerProfilePic");
+              if (headerAv) {
+                headerAv.innerHTML = "";
+                headerAv.style.backgroundImage = url;
+              }
+            }
+
+            const qrContainer = document.getElementById("idQrCode");
+            qrContainer.innerHTML = "";
+            new QRCode(qrContainer, {
+              text: "https://kr1ptxoracle.netlify.app",
+              width: 50,
+              height: 50,
+              colorDark: "#000000",
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.H,
+            });
+          }
+        },
+        handleFile() {
+          const file = document.getElementById("fileUpload").files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            const img = new Image();
+            img.onload = async () => {
+              const cvs = document.createElement("canvas");
+              const ctx = cvs.getContext("2d");
+              const scale = 300 / Math.max(img.width, img.height);
+              cvs.width = img.width * scale;
+              cvs.height = img.height * scale;
+              ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+              await updateDoc(doc(db, "users", currentUser), {
+                "profile.avatar": cvs.toDataURL("image/jpeg", 0.8),
+              });
+              Profile.render();
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        },
+      };
+
+      Auth.autoLogin();
+    </script>
+  </body>
+</html>
